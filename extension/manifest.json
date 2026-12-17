@@ -1,0 +1,51 @@
+{
+  "manifest_version": 3,
+  "name": "noobplayer discord rpc",
+  "version": "1.0.0",
+  "description": "Shows what's playing on noobplayer as your Discord Rich Presence.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAihYjYVQzPdmwFY7d6TF8FzY8frQqZ88Z714SbPn/vYCOUPoJPidGadbupxb9WSs5nvPC4uAhpSRZSIaBax5oEm3BTfNf+9ft7M+mupFySCaf7SzinoblCZJiujm57fUJo1DuqknWjldvq+c6NuzfLAUgre2ssdE7CyEhgGX7SeHv9pc7h04LYM5PA6u5nNjhWzql/CJQiHtGrA2WTLrnpygIGUD5usxTIbX72qc3myYvaCjkD7szRG5Rigx2unoreFjONpYYhYtb0r28jiQMGH6bdpj0Gfpq9St316KfPTsD+CFZmhcKLKhSUfEWt5RfAiPMvIjiLyUmSBPuU/2IyQIDAQAB",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "nativeMessaging",
+    "storage"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "relay.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "page.js"
+      ],
+      "run_at": "document_idle",
+      "world": "MAIN"
+    }
+  ]
+}
