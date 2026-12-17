@@ -1,6 +1,7 @@
 'use strict';
 const HOST = 'com.gdjkhp.noobplayer_discord_rpc';
-const DEFAULTS = { clientId: '', showPaused: true, showButton: true, statusDisplay: 0 };
+const CLIENT_ID = '1582949853804101634';   // Discord Application ID (public, not a secret)
+const DEFAULTS = { showPaused: true, showButton: true, statusDisplay: 0 };
 const MIN_GAP_MS = 4000;    // Discord rate-limits presence updates
 const RETRY_MS = 15000;     // Discord closed, host missing, etc.
 
@@ -75,7 +76,6 @@ function scheduleRetry() {
 
 async function update() {
   const cfg = await settings();
-  if (!cfg.clientId) { status = { ok: false, text: 'Enter your Discord Application ID' }; return; }
   const activity = buildActivity(activeState(), cfg);
   const payload = JSON.stringify(activity);
   if (payload === lastPayload) return;
@@ -87,7 +87,7 @@ async function update() {
     return;
   }
   lastPayload = payload; lastSentAt = Date.now();
-  try { connect().postMessage({ clientId: cfg.clientId, activity }); }
+  try { connect().postMessage({ clientId: CLIENT_ID, activity }); }
   catch (e) { status = { ok: false, text: e.message }; port = null; scheduleRetry(); }
 }
 

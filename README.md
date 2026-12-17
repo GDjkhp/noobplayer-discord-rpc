@@ -7,12 +7,9 @@ Needs: Python 3.8+, the Discord **desktop** app, and Chrome 116+ (or Edge / Brav
 
 ## Setup
 1. Put this folder somewhere permanent.
-2. At https://discord.com/developers/applications create an application. Its name is what
-   Discord shows ("Listening to <name>"), so call it `noobplayer`. Copy the **Application ID**.
-3. Run `python host/install.py` (`python3` on macOS / Linux).
-4. Open `chrome://extensions`, turn on Developer mode, **Load unpacked**, pick `extension/`.
-5. Click the extension icon and paste the Application ID.
-6. Reload your noobplayer tab and play something.
+2. Run `python host/install.py` (`python3` on macOS / Linux).
+3. Open `chrome://extensions`, turn on Developer mode, **Load unpacked**, pick `extension/`.
+4. Reload your noobplayer tab and play something.
 
 In Discord, "Share your activity" must be on (Settings > Activity Privacy).
 

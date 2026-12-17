@@ -1,13 +1,11 @@
 'use strict';
 const $ = id => document.getElementById(id);
 
-chrome.storage.local.get({ clientId: '', showPaused: true, showButton: true, statusDisplay: 0 }).then(cfg => {
-  $('clientId').value = cfg.clientId;
+chrome.storage.local.get({ showPaused: true, showButton: true, statusDisplay: 0 }).then(cfg => {
   $('statusDisplay').value = cfg.statusDisplay;
   $('showPaused').checked = cfg.showPaused;
   $('showButton').checked = cfg.showButton;
 });
-$('clientId').addEventListener('change', e => chrome.storage.local.set({ clientId: e.target.value.trim() }));
 $('statusDisplay').addEventListener('change', e => chrome.storage.local.set({ statusDisplay: Number(e.target.value) }));
 for (const id of ['showPaused', 'showButton']) {
   $(id).addEventListener('change', e => chrome.storage.local.set({ [id]: e.target.checked }));
