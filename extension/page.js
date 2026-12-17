@@ -8,6 +8,21 @@
     !!document.getElementById('player-panel');
   if (!isNoobplayer()) return;
 
+  // Join link for a PUBLIC lobby, otherwise null. Not Lobby.inviteLink(): that
+  // one carries the password, which must never end up on a Discord profile.
+  function joinLink() {
+    if (!S.lobby.code || !S.lobby.lastServerState || !S.lobby.lastServerState.isPublic) return null;
+    // ?lobby=CODE is looked up on the page's own server, so it would be a dead
+    // link for a lobby hosted on a custom one.
+    try {
+      if (new URL(Backend.serverUrl || location.origin, location.href).origin !== location.origin) return null;
+    } catch (_) { return null; }
+    const u = new URL(location.href);
+    u.search = ''; u.hash = '';
+    u.searchParams.set('lobby', S.lobby.code);
+    return u.toString();
+  }
+
   function snapshot() {
     const t = S.current;
     if (!t || !t.info) return null;
@@ -15,13 +30,14 @@
     const playing = !!(S.player && !S.player.isPaused);
     const pos = S.player && S.player.getPositionMs ? S.player.getPositionMs() : 0;
     const lobby = S.mode === 'server' && S.lobby && S.lobby.active;
-    // Deliberately no lobby code, password or participant names: all of this
-    // ends up visible on your Discord profile.
+    // All of this ends up visible on your Discord profile: no passwords or
+    // participant names, and the lobby code only for public lobbies.
     return {
       title: i.title || 'Unknown title',
       artist: i.author || 'Unknown artist',
       artwork: i.artworkUrl || null,
       url: i.uri || null,
+      joinUrl: lobby ? joinLink() : null,
       source: i.sourceName || null,
       durationMs: i.isStream ? 0 : (i.length || 0),
       positionMs: Math.max(0, Math.round(pos)),

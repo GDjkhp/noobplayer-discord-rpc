@@ -6,7 +6,7 @@
 
   const changed = (a, b) => {
     if (!a || !b) return a !== b;
-    if (['title', 'artist', 'artwork', 'url', 'playing', 'durationMs', 'listeners']
+    if (['title', 'artist', 'artwork', 'url', 'joinUrl', 'playing', 'durationMs', 'listeners']
       .some(k => a[k] !== b[k])) return true;
     // A seek shows up as the track's start time moving.
     return b.playing && Math.abs((a.at - a.positionMs) - (b.at - b.positionMs)) > 2500;

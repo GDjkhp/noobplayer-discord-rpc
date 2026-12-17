@@ -17,7 +17,9 @@ Needs: Python 3.8+, the Discord **desktop** app, and Chrome 116+ (or Edge / Brav
 In Discord, "Share your activity" must be on (Settings > Activity Privacy).
 
 ## Notes
-- Works in both standalone and lobby mode. Lobby codes, passwords and names are never sent.
+- Works in both standalone and lobby mode. Passwords and participant names are never sent.
+- In a public lobby the title, artwork and button link to the lobby instead of the song, so
+  anyone who sees your profile can join. Private lobbies keep the song link and send no code.
 - Your own profile doesn't show presence buttons; other people see them.
 - Updates are spaced 4 seconds apart to stay within Discord's rate limit.
 - The content script runs on every http(s) page, but does nothing unless the page is noobplayer.

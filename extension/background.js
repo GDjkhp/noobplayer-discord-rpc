@@ -33,7 +33,8 @@ function buildActivity(st, cfg) {
     status_display_type: Number(cfg.statusDisplay),
     instance: false,
   };
-  const url = link(st.url);
+  const join = link(st.joinUrl);   // only set for public lobbies
+  const url = join || link(st.url);
   if (url) a.details_url = url;
   const assets = {};
   if (link(st.artwork)) {
@@ -48,7 +49,7 @@ function buildActivity(st, cfg) {
     a.timestamps = { start: Math.round(start) };
     if (st.durationMs > 0) a.timestamps.end = Math.round(start + st.durationMs);
   }
-  if (url && cfg.showButton) a.buttons = [{ label: 'Open track', url }];
+  if (url && cfg.showButton) a.buttons = [{ label: join ? 'Join lobby' : 'Open track', url }];
   return a;
 }
 
